@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whispering Cards | Connect With Us</title>
+<meta name="description" content="Connect with Whispering Cards on WhatsApp Community, Instagram, and Google Reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07070d; --surface: rgba(255,255,255,.035); --text: #eef0ff; --muted: #8b8fa8;
+    --accent: #b388ff; --accent-2: #3df5d0; --line: rgba(255,255,255,.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font-family: "Inter", system-ui, sans-serif; line-height: 1.6;
+    display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+    position: relative; overflow-x: hidden;
+  }
+  /* Grid that fades out from the top */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(179,136,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(179,136,255,.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 40% 30%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at 40% 30%, #000 20%, transparent 80%);
+  }
+  #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+  .blob { position: fixed; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(150px); z-index: -1; pointer-events: none; animation: drift 22s ease-in-out infinite alternate; }
+  .blob.a { background: #6a2cff; opacity: .45; top: -30vmax; left: -25vmax; }
+  .blob.b { background: #00c79a; opacity: .35; bottom: -35vmax; right: -25vmax; animation-delay: -10s; }
+  @keyframes drift { to { transform: translate(6vw, 5vh) scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+  main { width: min(440px, 100%); text-align: center; }
+  .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.8rem; letter-spacing: -0.02em; margin: 0; }
+  .logo span { color: var(--accent); text-shadow: 0 0 18px rgba(179,136,255,.6); }
+  .tagline {
+    font-family: "JetBrains Mono", monospace; font-size: .75rem; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent-2); margin: 10px 0 36px;
+  }
+  .links { display: grid; gap: 16px; }
+  .link {
+    display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015)), var(--surface);
+    border: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    color: var(--text); text-align: left; transition: transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .link:hover { transform: translateY(-3px); border-color: rgba(179,136,255,.5); box-shadow: 0 0 30px -8px var(--accent); }
+  .icon {
+    flex: 0 0 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+    background: rgba(179,136,255,.12); color: var(--accent); font-size: 1.4rem;
+  }
+  .link-text strong { display: block; font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 1.1rem; }
+  .link-text small { color: var(--muted); font-size: .88rem; }
+  .arrow { margin-left: auto; color: var(--accent-2); font-family: "JetBrains Mono", monospace; }
+  footer { margin-top: 36px; font-family: "JetBrains Mono", monospace; font-size: .75rem; color: var(--muted); letter-spacing: .08em; }
+  @media (hover: none) { .link:hover { transform: none; } }
+</style>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="blob a" aria-hidden="true"></div>
+  <div class="blob b" aria-hidden="true"></div>
+  <main>
+    <h1 class="logo">Whispering<span>Cards</span></h1>
+    <p class="tagline">Tap &bull; Share &bull; Connect</p>
+
+    <nav class="links">
+      <a class="link" href="WHATSAPP_COMMUNITY_LINK" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">&#9993;</span>
+        <span class="link-text"><strong>WhatsApp Community</strong><small>Join for offers and updates</small></span>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a class="link" href="https://instagram.com/Whispering.card_official" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">&#9737;</span>
+        <span class="link-text"><strong>Instagram</strong><small>@Whispering.card_official</small></span>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a class="link" href="GOOGLE_REVIEW_LINK" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">&#9733;</span>
+        <span class="link-text"><strong>Google Review</strong><small>Share your experience with us</small></span>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </nav>
+
+    <footer>Powered by Whispering Cards</footer>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      dots = Array.from({ length: Math.round(innerWidth / 36) }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.3 + 0.4,
+        s: Math.random() * 0.25 + 0.05
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#b388ff';
+      ctx.shadowColor = '#b388ff';
+      ctx.shadowBlur = 8;
+      ctx.globalAlpha = 0.45;
+      dots.forEach(d => {
+        d.y -= d.s;
+        if (d.y < -2) d.y = canvas.height + 2;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    resize();
+    addEventListener('resize', resize);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+  </script>
+</body>
+</html>
